@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { ArrowUpRight, ExternalLink, Play, Volume2, VolumeX } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -42,122 +41,82 @@ export default function HeroSection() {
         />
       )}
 
-      <div className="mx-auto flex min-h-[calc(100vh-112px)] max-w-[96rem] items-center justify-center">
-        <div className="relative z-10 w-full py-16 text-center sm:py-20 lg:py-24">
-          <motion.div
-            className="mx-auto w-fit max-w-full"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          >
-            <img
-              src={apexLogo}
-              alt="Logo ApexCode Solution"
-              className="mx-auto w-full max-w-[180px] object-contain drop-shadow-[0_24px_60px_rgba(244,196,0,0.28)] sm:max-w-[220px]"
-            />
-          </motion.div>
+      <div className="mx-auto flex min-h-[calc(100vh-112px)] max-w-[96rem] items-center">
+        <div className="relative z-10 w-full py-12 sm:py-16 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.7fr)] lg:items-center">
+            <div className="text-center lg:text-left">
+              <Badge className="bg-white/10 text-[var(--color-accent-soft)]">ApexCode Solution</Badge>
 
-          <motion.p
-            className="mt-8 text-[11px] uppercase tracking-[0.38em] text-[var(--color-accent-soft)] sm:text-sm"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-          >
-            ApexCode Solution
-          </motion.p>
+              <h1 className="mx-auto mt-6 max-w-[15ch] font-display text-[3rem] leading-[0.92] tracking-[-0.05em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.24)] sm:text-[4.4rem] lg:mx-0 lg:text-[5.6rem]">
+                Interfaces que valorizam a marca e sistemas que passam confianca real.
+              </h1>
 
-          <motion.h1
-            className="mx-auto mt-6 max-w-[15ch] font-display text-[3.2rem] leading-[0.92] tracking-[-0.05em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.18)] sm:text-[4.8rem] lg:text-[6.25rem]"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          >
-            Interfaces que valorizam a marca e sistemas que passam confianca real.
-          </motion.h1>
+              <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-white/92 sm:text-lg lg:mx-0">
+                Desenvolvemos sites institucionais, sistemas sob medida e experiencias digitais com
+                acabamento premium, leitura clara e navegacao responsiva para desktop, tablet e
+                celular.
+              </p>
 
-          <motion.p
-            className="mx-auto mt-7 max-w-3xl text-base leading-8 text-white/92 sm:text-lg"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-          >
-            Desenvolvemos sites institucionais, sistemas sob medida e experiencias digitais com
-            acabamento premium, leitura clara e navegacao responsiva para desktop, tablet e
-            celular.
-          </motion.p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+                <Badge variant="muted" className="bg-white/10 text-white/78">
+                  React + Tailwind + GSAP
+                </Badge>
+                <Badge variant="muted" className="bg-white/10 text-white/78">
+                  UI moderna para empresa
+                </Badge>
+              </div>
 
-          <motion.div
-            className="mt-6 flex flex-wrap items-center justify-center gap-2"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: 'easeOut' }}
-          >
-            <Badge className="bg-white/10 text-[var(--color-accent-soft)]">Shadcn UI style</Badge>
-            <Badge variant="muted" className="bg-white/10 text-white/78">
-              React + Tailwind + GSAP
-            </Badge>
-          </motion.div>
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+                <Button asChild size="lg">
+                  <a href="#contato">
+                    Solicitar projeto
+                    <ArrowUpRight size={16} />
+                  </a>
+                </Button>
+                <Button asChild variant="secondary" size="lg" className="liquid-glass border-white/15">
+                  <a href="#portfolio">
+                    Ver projetos
+                    <Play size={16} />
+                  </a>
+                </Button>
+              </div>
 
-          <motion.div
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: 'easeOut' }}
-          >
-            <Button asChild size="lg">
-              <a href="#contato">
-                Solicitar projeto
-                <ArrowUpRight size={16} />
-              </a>
-            </Button>
-            <Button asChild variant="secondary" size="lg" className="liquid-glass border-white/15">
-              <a href="#portfolio">
-                Ver projetos
-                <Play size={16} />
-              </a>
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              size="lg"
-              className="liquid-glass border-white/15"
-              onClick={() => setMusicEnabled((current) => !current)}
-            >
-              {musicEnabled ? <VolumeX size={16} /> : <Volume2 size={16} />}
-              {musicEnabled ? 'Pausar trilha' : 'Ativar trilha'}
-            </Button>
-            <Button asChild variant="ghost" size="lg" className="border-white/12">
-              <a href={youtubeWatchUrl} target="_blank" rel="noreferrer">
-                Abrir no YouTube
-                <ExternalLink size={16} />
-              </a>
-            </Button>
-          </motion.div>
+              <div className="mt-4 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="lg"
+                  className="liquid-glass border-white/15"
+                  onClick={() => setMusicEnabled((current) => !current)}
+                >
+                  {musicEnabled ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                  {musicEnabled ? 'Pausar trilha' : 'Ativar trilha'}
+                </Button>
+                <Button asChild variant="ghost" size="lg" className="border-white/12">
+                  <a href={youtubeWatchUrl} target="_blank" rel="noreferrer">
+                    Abrir no YouTube
+                    <ExternalLink size={16} />
+                  </a>
+                </Button>
+              </div>
 
-          <motion.p
-            className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-white/72"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45, ease: 'easeOut' }}
-          >
-            A trilha tenta iniciar automaticamente via YouTube, mas alguns navegadores podem exigir
-            um clique em "Ativar trilha".
-          </motion.p>
+              <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-white/72 lg:mx-0">
+                A trilha tenta iniciar automaticamente via YouTube, mas alguns navegadores podem exigir
+                um clique em "Ativar trilha".
+              </p>
+            </div>
 
-          <motion.div
-            className="mt-12 grid gap-4 sm:grid-cols-3"
-            data-hero-item
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
-          >
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="absolute inset-0 m-auto h-[240px] w-[240px] rounded-full bg-[radial-gradient(circle,rgba(255,214,10,0.24),transparent_68%)] blur-3xl sm:h-[300px] sm:w-[300px]" />
+              <img
+                src={apexLogo}
+                alt="Logo ApexCode Solution"
+                className="relative z-10 w-full max-w-[220px] object-contain drop-shadow-[0_24px_60px_rgba(244,196,0,0.3)] sm:max-w-[280px] lg:max-w-[320px]"
+              />
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {metrics.map((metric) => (
               <Card
                 key={metric.value}
@@ -169,7 +128,7 @@ export default function HeroSection() {
                 </CardContent>
               </Card>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
