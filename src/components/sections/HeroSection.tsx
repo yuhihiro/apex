@@ -13,7 +13,7 @@ const youtubeMusicUrl = `https://www.youtube.com/embed/${youtubeMusicId}?autopla
 const youtubeWatchUrl = `https://www.youtube.com/watch?v=${youtubeMusicId}`
 
 export default function HeroSection() {
-  const [musicEnabled, setMusicEnabled] = useState(true)
+  const [musicEnabled, setMusicEnabled] = useState(false)
 
   return (
     <section
@@ -84,13 +84,13 @@ export default function HeroSection() {
               <div className="mt-4 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant={musicEnabled ? 'ghost' : 'primary'}
                   size="lg"
-                  className="liquid-glass border-white/15"
+                  className={musicEnabled ? 'liquid-glass border-white/15' : ''}
                   onClick={() => setMusicEnabled((current) => !current)}
                 >
                   {musicEnabled ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                  {musicEnabled ? 'Pausar trilha' : 'Ativar trilha'}
+                  {musicEnabled ? 'Pausar trilha' : 'Tocar musica'}
                 </Button>
                 <Button asChild variant="ghost" size="lg" className="border-white/12">
                   <a href={youtubeWatchUrl} target="_blank" rel="noreferrer">
@@ -101,8 +101,8 @@ export default function HeroSection() {
               </div>
 
               <p className="mx-auto mt-4 max-w-2xl text-xs leading-6 text-white/72 lg:mx-0">
-                A trilha tenta iniciar automaticamente via YouTube, mas alguns navegadores podem exigir
-                um clique em "Ativar trilha".
+                O YouTube bloqueia o som automatico em muitos navegadores. Clique em "Tocar musica"
+                para iniciar a trilha da pagina.
               </p>
             </div>
 
