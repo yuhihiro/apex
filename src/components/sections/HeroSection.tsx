@@ -9,7 +9,7 @@ import apexLogo from '@/hooks/ChatGPT Image 18 de jun. de 2026, 22_49_10.png'
 const heroVideoUrl =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4'
 const youtubeMusicId = '_IBmrnolHTw'
-const youtubeMusicUrl = `https://www.youtube.com/embed/${youtubeMusicId}?autoplay=1&loop=1&playlist=${youtubeMusicId}&controls=0&mute=0&playsinline=1`
+const youtubeMusicUrl = `https://www.youtube.com/embed/${youtubeMusicId}?autoplay=1&loop=1&playlist=${youtubeMusicId}&controls=1&mute=0&playsinline=1`
 const youtubeWatchUrl = `https://www.youtube.com/watch?v=${youtubeMusicId}`
 
 export default function HeroSection() {
@@ -31,23 +31,13 @@ export default function HeroSection() {
         <source src={heroVideoUrl} type="video/mp4" />
       </video>
 
-      {musicEnabled && (
-        <iframe
-          key="youtube-music"
-          title="Trilha da pagina ApexCode Solution"
-          src={youtubeMusicUrl}
-          allow="autoplay; encrypted-media"
-          className="absolute left-0 top-0 h-0 w-0 opacity-0 pointer-events-none"
-        />
-      )}
-
-      <div className="mx-auto flex min-h-[calc(100vh-112px)] max-w-[96rem] items-center">
-        <div className="relative z-10 w-full py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[96rem]">
+        <div className="relative z-10 w-full py-10 sm:py-14 lg:min-h-[calc(100vh-112px)] lg:py-16">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.7fr)] lg:items-center">
-            <div className="text-center lg:text-left">
+            <div className="max-w-[48rem] text-center lg:text-left">
               <Badge className="bg-white/10 text-[var(--color-accent-soft)]">ApexCode Solution</Badge>
 
-              <h1 className="mx-auto mt-6 max-w-[15ch] font-display text-[3rem] leading-[0.92] tracking-[-0.05em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.24)] sm:text-[4.4rem] lg:mx-0 lg:text-[5.6rem]">
+              <h1 className="mx-auto mt-6 max-w-[14ch] font-display text-[2.8rem] leading-[0.92] tracking-[-0.05em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.24)] sm:text-[4rem] lg:mx-0 lg:text-[5.2rem]">
                 Interfaces que valorizam a marca e sistemas que passam confianca real.
               </h1>
 
@@ -104,6 +94,30 @@ export default function HeroSection() {
                 O YouTube bloqueia o som automatico em muitos navegadores. Clique em "Tocar musica"
                 para iniciar a trilha da pagina.
               </p>
+
+              {musicEnabled && (
+                <div className="liquid-glass mx-auto mt-5 w-full max-w-md overflow-hidden rounded-[24px] border-white/15 lg:mx-0">
+                  <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-left">
+                    <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[var(--color-accent-soft)]">
+                      Trilha da pagina
+                    </p>
+                    <a
+                      href={youtubeWatchUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-white/72 transition hover:text-white"
+                    >
+                      Abrir no YouTube
+                    </a>
+                  </div>
+                  <iframe
+                    title="Player da trilha ApexCode Solution"
+                    src={youtubeMusicUrl}
+                    allow="autoplay; encrypted-media"
+                    className="block h-[110px] w-full"
+                  />
+                </div>
+              )}
             </div>
 
             <div className="relative flex justify-center lg:justify-end">
